@@ -9,7 +9,7 @@ from flask import (
     url_for,
 )
 
-from publisher.sqlite_publisher import get_summary, list_summaries
+from src.publisher.sqlite_publisher import get_summary, list_summaries
 
 app = Flask(__name__, template_folder="templates")
 
