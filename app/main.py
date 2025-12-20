@@ -21,9 +21,6 @@ templates = Jinja2Templates(directory="templates")
 @app.on_event("startup")
 def startup():
     init_db()
-    if os.getenv("RUN_AGENT_ON_STARTUP") == "true":
-        from app.agent import run_agent
-        run_agent("https://blog.cloudflare.com")
 
 
 @app.get("/", response_class=HTMLResponse)
