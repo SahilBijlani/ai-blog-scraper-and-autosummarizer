@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}{{ data.title }} — Auto Scrape Summarizer{% endblock %}
+
+{% block content %}
+<article class="article-card">
+
+  <header class="article-header">
+    <h1 class="article-title">{{ data.title }}</h1>
+    <p class="meta">
+      Source:
+      <a href="{{ data.source_url }}" target="_blank">
+        {{ data.source_url }}
+      </a>
+    </p>
+
+    <div class="share-bar">
+      <button
+        class="share-btn"
+        onclick="copyToClipboard('{{ base_url }}/summaries/{{ data.id }}')"
+      >
+        Copy link
+      </button>
+
+      <a
+        class="share-btn"
+        target="_blank"
+        href="{{ (base_url ~ '/summaries/' ~ data.id) | urlencode }}"
+      >
+        WhatsApp
+      </a>
+
+      <a
+        class="share-btn"
+        target="_blank"
+        href="https://t.me/share/url?url={{ (base_url ~ '/summaries/' ~ data.id) | urlencode }}"
+      >
+        Telegram
+      </a>
+    </div>
+  </header>
+
+  <section class="summary">
+    <p>{{ data.summary }}</p>
+  </section>
+
+  {% if data.bullets %}
+  <section class="takeaways">
+    <h3>Key takeaways</h3>
+    <ul>
+      {% for b in data.bullets %}
+        <li>{{ b }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <footer class="article-footer">
+    <a class="btn" href="{{ data.source_url }}" target="_blank">
+      Read original
+    </a>
+    <a class="btn ghost" href="/">Back</a>
+  </footer>
+
+</article>
+{% endblock %}

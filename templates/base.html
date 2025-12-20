@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>{% block title %}Auto Scrape Summarizer{% endblock %}</title>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS (FIXED) -->
+  <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}">
+
+  <meta name="description" content="Concise AI summaries of developer blogs.">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="brand">
+      <div class="brand-title">Auto Scrape Summarizer</div>
+      <div class="brand-sub">AI-curated developer blogs</div>
+    </a>
+  </div>
+</header>
+
+<main class="container">
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div>Summaries generated using AI agents.</div>
+</footer>
+
+<script>
+function copyToClipboard(text) {
+  navigator.clipboard.writeText(text).then(() => {
+    alert("Link copied!");
+  });
+}
+</script>
+
+</body>
+</html>

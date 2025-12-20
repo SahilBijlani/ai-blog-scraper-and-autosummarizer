@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Recent Summaries — Auto Scrape Summarizer{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>Recent Blog Summaries</h1>
+  <p class="subtitle">
+    Clean, concise summaries of high-quality engineering blogs.
+  </p>
+</section>
+
+<section class="grid">
+  {% if items %}
+    {% for it in items %}
+      <article class="card">
+        <h2 class="card-title">
+          <a href="/summaries/{{ it.id }}">{{ it.title }}</a>
+        </h2>
+
+        <p class="meta">Published {{ it.created_at }}</p>
+
+        <p class="card-excerpt">
+          Click to read an AI-generated summary and key takeaways.
+        </p>
+
+        <div class="card-footer">
+          <a class="btn" href="/summaries/{{ it.id }}">Read</a>
+
+          <a
+            class="btn ghost"
+            target="_blank"
+            href="https://mail.google.com/mail/?view=cm&fs=1
+&su=AI+Blog+Summary
+&body={{ (base_url ~ '/summaries/' ~ it.id) | urlencode }}"
+
+          >
+            Email
+          </a>
+        </div>
+      </article>
+    {% endfor %}
+  {% else %}
+    <div class="empty">
+      <p>No summaries yet.</p>
+      <p>Run the agent to generate summaries.</p>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}
