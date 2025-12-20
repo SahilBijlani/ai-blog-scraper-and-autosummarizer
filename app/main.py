@@ -22,6 +22,10 @@ templates = Jinja2Templates(directory="templates")
 def startup():
     init_db()
 
+    if os.getenv("RUN_PIPELINE_ON_STARTUP") == "true":
+        from app.pipeline import run_pipeline
+        run_pipeline("https://blog.cloudflare.com")
+
 
 @app.get("/", response_class=HTMLResponse)
 def index(request: Request):
